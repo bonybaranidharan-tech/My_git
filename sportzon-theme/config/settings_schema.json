@@ -1,0 +1,29 @@
+[
+  {"name":"theme_info","theme_name":"Sportzon","theme_version":"1.0.0","theme_author":"Sportzon","theme_documentation_url":"https://help.shopify.com/manual/online-store/themes","theme_support_url":"https://help.shopify.com/"},
+  {"name":"Logo","settings":[
+    {"type":"select","id":"brand_logo","label":"Built-in logo","options":[{"value":"sz","label":"SZ navy and yellow"},{"value":"red","label":"SPORTZON red wordmark"}],"default":"sz"},
+    {"type":"image_picker","id":"logo","label":"Upload a different logo","info":"Replaces the built-in logo"},
+    {"type":"range","id":"logo_height","label":"Logo height","min":32,"max":80,"step":2,"unit":"px","default":52},
+    {"type":"image_picker","id":"favicon","label":"Browser tab icon"}
+  ]},
+  {"name":"Colours","settings":[
+    {"type":"color","id":"c_main","label":"Main colour","default":"#001a30"},
+    {"type":"color","id":"c_on_main","label":"Text on main colour","default":"#ffffff"},
+    {"type":"color","id":"c_accent","label":"Accent and buttons","default":"#ffbe0b"},
+    {"type":"color","id":"c_on_accent","label":"Text on accent","default":"#001a30"},
+    {"type":"color","id":"c_ink","label":"Text","default":"#001a30"},
+    {"type":"color","id":"c_bg","label":"Page background","default":"#ffffff"},
+    {"type":"color","id":"c_soft","label":"Soft background","default":"#eceef0"},
+    {"type":"color","id":"c_sale","label":"Sale price","default":"#b3271e"}
+  ]},
+  {"name":"Fonts","settings":[
+    {"type":"font_picker","id":"font_head","label":"Headings","default":"montserrat_n7"},
+    {"type":"font_picker","id":"font_body","label":"Body text","default":"assistant_n4"}
+  ]},
+  {"name":"Contact and social","settings":[
+    {"type":"text","id":"whatsapp","label":"WhatsApp number","info":"Country code and number, digits only. Leave empty to hide the button."},
+    {"type":"url","id":"instagram","label":"Instagram link"},
+    {"type":"url","id":"facebook","label":"Facebook link"},
+    {"type":"url","id":"youtube","label":"YouTube link"}
+  ]}
+]

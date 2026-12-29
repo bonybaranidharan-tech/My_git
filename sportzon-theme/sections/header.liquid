@@ -1,0 +1,32 @@
+<header class="head">
+  <details class="menu">
+    <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
+    <nav aria-label="{{ 'general.menu' | t }}">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- for sub in link.links -%}<a class="sub" href="{{ sub.url }}">{{ sub.title }}</a>{%- endfor -%}
+      {%- endfor -%}
+    </nav>
+  </details>
+  <a class="brand" href="{{ routes.root_url }}">{% render 'logo' %}</a>
+  <nav class="nav" aria-label="{{ 'general.menu' | t }}">
+    {%- for link in section.settings.menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <details class="drop"><summary>{{ link.title }}</summary><div>
+          <a href="{{ link.url }}">{{ 'general.view_all' | t }}</a>
+          {%- for sub in link.links -%}<a href="{{ sub.url }}">{{ sub.title }}</a>{%- endfor -%}
+        </div></details>
+      {%- else -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+  <div class="tools">
+    <a href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user' %}</a>{% endif %}
+    <a href="{{ routes.cart_url }}" aria-label="{{ 'cart.title' | t }} ({{ cart.item_count }})">{% render 'icon', name: 'cart' %}{% if cart.item_count > 0 %}<b>{{ cart.item_count }}</b>{% endif %}</a>
+  </div>
+</header>
+{% schema %}
+{"name":"Header","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"}],"enabled_on":{"groups":["header"]}}
+{% endschema %}

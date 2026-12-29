@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "cats": {
+      "type": "categories",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Cricket",
+            "text": "Bats, balls, pads and gloves",
+            "art": "cricket"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Sports",
+            "text": "Football, badminton and more",
+            "art": "sports"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Activewear",
+            "text": "Jerseys, tees and track pants",
+            "art": "wear"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "heading": "Shop by category"
+      }
+    },
+    "new": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "New arrivals",
+        "limit": 8
+      }
+    },
+    "bats": {
+      "type": "bat-sizes",
+      "blocks": {
+        "s0": {
+          "type": "size",
+          "settings": {
+            "size": "Size 1",
+            "height": "Under 130 cm"
+          }
+        },
+        "s1": {
+          "type": "size",
+          "settings": {
+            "size": "Size 2",
+            "height": "130–137 cm"
+          }
+        },
+        "s2": {
+          "type": "size",
+          "settings": {
+            "size": "Size 3",
+            "height": "137–145 cm"
+          }
+        },
+        "s3": {
+          "type": "size",
+          "settings": {
+            "size": "Size 4",
+            "height": "145–150 cm"
+          }
+        },
+        "s4": {
+          "type": "size",
+          "settings": {
+            "size": "Size 5",
+            "height": "150–157 cm"
+          }
+        },
+        "s5": {
+          "type": "size",
+          "settings": {
+            "size": "Size 6",
+            "height": "157–165 cm"
+          }
+        },
+        "s6": {
+          "type": "size",
+          "settings": {
+            "size": "Harrow",
+            "height": "165–172 cm"
+          }
+        },
+        "s7": {
+          "type": "size",
+          "settings": {
+            "size": "Short handle",
+            "height": "172–188 cm"
+          }
+        },
+        "s8": {
+          "type": "size",
+          "settings": {
+            "size": "Long handle",
+            "height": "Over 188 cm"
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    "wear": {
+      "type": "image-text"
+    }
+  },
+  "order": [
+    "hero",
+    "cats",
+    "new",
+    "bats",
+    "wear"
+  ]
+}

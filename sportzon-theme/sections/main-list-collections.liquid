@@ -1,0 +1,8 @@
+<section class="band"><h1>{{ 'collection.all' | t }}</h1>
+{% paginate collections by 24 %}
+<div class="cat-grid">{% for c in collections %}<a class="cat" href="{{ c.url }}">{% if c.featured_image %}{{ c.featured_image | image_url: width: 1000 | image_tag: widths: '400, 700, 1000', sizes: '(min-width: 760px) 33vw, 100vw' }}{% else %}{% render 'art', name: 'sports' %}{% endif %}<span><b>{{ c.title }}</b></span></a>{% endfor %}</div>
+{% render 'pagination', paginate: paginate %}
+{% endpaginate %}</section>
+{% schema %}
+{"name":"Collection list"}
+{% endschema %}

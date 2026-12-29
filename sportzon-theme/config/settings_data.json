@@ -1,0 +1,7 @@
+{
+  "current": "SZ Navy",
+  "presets": {
+    "SZ Navy": {"brand_logo":"sz","logo_height":52,"c_main":"#001a30","c_on_main":"#ffffff","c_accent":"#ffbe0b","c_on_accent":"#001a30","c_ink":"#001a30","c_bg":"#ffffff","c_soft":"#eceef0","c_sale":"#b3271e"},
+    "Sportzon Red": {"brand_logo":"red","logo_height":52,"c_main":"#b02c25","c_on_main":"#ffffff","c_accent":"#f4d6a6","c_on_accent":"#2b1310","c_ink":"#2b1310","c_bg":"#ffffff","c_soft":"#e9e8df","c_sale":"#b02c25"}
+  }
+}

@@ -1,0 +1,17 @@
+<section class="band soft">
+  <div class="sizes-top"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div></div>
+  <ol class="sizes" style="--n:{{ section.blocks.size }}">
+  {%- for block in section.blocks -%}
+    {%- assign h = forloop.index0 | times: 8 | plus: 100 | at_most: 190 -%}
+    <li {{ block.shopify_attributes }}>
+      <svg viewBox="0 0 40 200" style="height:{{ h }}px" aria-hidden="true"><path d="M16 2h8v52h-8z" fill="var(--main)"/><path d="M16 46 6 64v124q14 12 28 0V64L24 46z" fill="#e2b877"/><path d="M24 46l10 18v124q-5 5-10 6z" fill="#b98250"/><path d="M6 88h28v16H6z" fill="var(--accent)"/></svg>
+      <b>{{ block.settings.size | escape }}</b><span>{{ block.settings.height | escape }}</span>
+    </li>
+  {%- endfor -%}
+  </ol>
+</section>
+{% schema %}
+{"name":"Bat size guide","max_blocks":10,"settings":[{"type":"text","id":"heading","label":"Heading","default":"Which bat size do you need?"},{"type":"richtext","id":"text","label":"Text","default":"<p>Find the player's height. This is a general guide and brands differ a little, so check the product page too.</p>"}],
+"blocks":[{"type":"size","name":"Size","settings":[{"type":"text","id":"size","label":"Bat size","default":"Size 1"},{"type":"text","id":"height","label":"Player height","default":"Under 130 cm"}]}],
+"presets":[{"name":"Bat size guide","blocks":[{"type":"size"}]}]}
+{% endschema %}

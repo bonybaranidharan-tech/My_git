@@ -1,0 +1,18 @@
+<article class="card">
+  <a href="{{ product.url }}">
+    <div class="card-img">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 800 | image_tag: widths: '240, 400, 600, 800', sizes: '(min-width: 900px) 25vw, 50vw', alt: product.featured_media.alt }}
+      {%- else -%}
+        {%- render 'art', name: 'cricket' -%}
+      {%- endif -%}
+      {%- if product.available == false -%}<span class="tag">{{ 'product.sold_out' | t }}</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        {%- assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+        <span class="tag sale">{{ off }}% {{ 'product.off' | t }}</span>
+      {%- endif -%}
+    </div>
+    <h3>{{ product.title }}</h3>
+    {% render 'price', item: product %}
+  </a>
+</article>

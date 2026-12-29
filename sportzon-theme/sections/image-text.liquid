@@ -1,0 +1,8 @@
+<section class="split{% if section.settings.flip %} flip{% endif %}">
+  <div class="split-pic">{% if section.settings.image %}{{ section.settings.image | image_url: width: 1600 | image_tag: widths: '600, 1000, 1600', sizes: '(min-width: 760px) 50vw, 100vw' }}{% else %}{% render 'art', name: 'wear' %}{% endif %}</div>
+  <div class="split-text"><h2>{{ section.settings.heading | escape }}</h2><div class="rte">{{ section.settings.text }}</div>
+  {% if section.settings.btn != blank %}<p><a class="btn" href="{{ section.settings.link | default: routes.collections_url }}">{{ section.settings.btn | escape }}</a></p>{% endif %}</div>
+</section>
+{% schema %}
+{"name":"Photo with text","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"heading","label":"Heading","default":"Activewear for training days"},{"type":"richtext","id":"text","label":"Text","default":"<p>Jerseys, track pants, shorts and tees for the nets, the gym and the walk home.</p>"},{"type":"text","id":"btn","label":"Button","default":"Shop activewear"},{"type":"url","id":"link","label":"Button link"},{"type":"checkbox","id":"flip","label":"Photo on the right","default":false}],"presets":[{"name":"Photo with text"}]}
+{% endschema %}

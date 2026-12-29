@@ -1,0 +1,13 @@
+<section class="band narrow">
+{% form 'contact', class: 'stack' %}
+  {% if form.posted_successfully? %}<p role="status"><b>{{ 'contact.success' | t }}</b></p>{% endif %}
+  {{ form.errors | default_errors }}
+  <label for="c-name">{{ 'contact.name' | t }}</label><input id="c-name" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+  <label for="c-email">{{ 'contact.email' | t }}</label><input id="c-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+  <label for="c-phone">{{ 'contact.phone' | t }}</label><input id="c-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+  <label for="c-body">{{ 'contact.message' | t }}</label><textarea id="c-body" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+  <button class="btn">{{ 'contact.send' | t }}</button>
+{% endform %}</section>
+{% schema %}
+{"name":"Contact form","presets":[{"name":"Contact form"}]}
+{% endschema %}

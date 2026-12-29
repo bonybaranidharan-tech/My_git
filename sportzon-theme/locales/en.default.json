@@ -1,0 +1,77 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "search": "Search",
+    "account": "Account",
+    "view_all": "View all",
+    "previous": "Previous",
+    "next": "Next",
+    "pages": "Pages",
+    "apply": "Apply"
+  },
+  "product": {
+    "from": "From",
+    "regular_price": "Regular price",
+    "sold_out": "Sold out",
+    "off": "off",
+    "add": "Add to cart",
+    "unavailable": "Not available",
+    "tax_included": "Tax included.",
+    "example": "Example product"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "shipping_note": "Shipping is calculated at checkout.",
+    "note": "Order note",
+    "checkout": "Check out",
+    "update": "Update cart"
+  },
+  "collection": {
+    "all": "All categories",
+    "sort": "Sort by",
+    "min": "Min ₹",
+    "max": "Max ₹",
+    "empty": "No products match.",
+    "clear": "Clear filters"
+  },
+  "search": {
+    "none": "No results for “{{ terms }}”."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thanks. We have your message and will reply soon."
+  },
+  "newsletter": {
+    "submit": "Sign up",
+    "success": "Thanks for signing up."
+  },
+  "footer": {
+    "links": "Links",
+    "policies": "Policies",
+    "follow": "Follow us",
+    "language": "Language"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "The link may be old, or the product may have been removed."
+  },
+  "password": {
+    "enter": "Enter with password",
+    "label": "Password",
+    "submit": "Enter"
+  },
+  "gift_card": {
+    "balance": "Gift card balance",
+    "expired": "This gift card has expired."
+  }
+}

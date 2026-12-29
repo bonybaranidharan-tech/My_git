@@ -1,0 +1,6 @@
+{%- comment -%} item: product or variant {%- endcomment -%}
+<span class="price{% if item.compare_at_price > item.price %} on-sale{% endif %}">
+  {%- if item.price_varies %}<span>{{ 'product.from' | t }}</span> {% endif -%}
+  <b>{{ item.price | money }}</b>
+  {%- if item.compare_at_price > item.price %} <s><span class="vh">{{ 'product.regular_price' | t }}</span>{{ item.compare_at_price | money }}</s>{% endif -%}
+</span>

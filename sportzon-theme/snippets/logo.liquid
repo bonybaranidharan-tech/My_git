@@ -1,0 +1,7 @@
+{%- if settings.logo -%}
+  {{ settings.logo | image_url: width: 500 | image_tag: alt: shop.name, class: 'logo', loading: 'eager' }}
+{%- elsif settings.brand_logo == 'red' -%}
+  <img class="logo" src="{{ 'logo-red.png' | asset_url }}" alt="{{ shop.name | escape }}" width="912" height="260">
+{%- else -%}
+  <img class="logo" src="{{ 'logo-sz.png' | asset_url }}" alt="" width="430" height="320"><span class="logo-name">{{ shop.name }}</span>
+{%- endif -%}

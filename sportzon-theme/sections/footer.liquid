@@ -1,0 +1,16 @@
+<footer class="foot">
+  <div class="foot-top">
+    <div><a class="brand" href="{{ routes.root_url }}">{% render 'logo' %}</a><div class="rte">{{ section.settings.text }}</div></div>
+    <nav aria-label="{{ 'footer.links' | t }}"><h2>{{ 'footer.links' | t }}</h2>{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</nav>
+    {% if shop.policies.size > 0 %}<nav aria-label="{{ 'footer.policies' | t }}"><h2>{{ 'footer.policies' | t }}</h2>{% for p in shop.policies %}<a href="{{ p.url }}">{{ p.title }}</a>{% endfor %}</nav>{% endif %}
+    {% if settings.instagram or settings.facebook or settings.youtube %}<nav aria-label="{{ 'footer.follow' | t }}"><h2>{{ 'footer.follow' | t }}</h2>
+      {% if settings.instagram %}<a href="{{ settings.instagram }}">Instagram</a>{% endif %}{% if settings.facebook %}<a href="{{ settings.facebook }}">Facebook</a>{% endif %}{% if settings.youtube %}<a href="{{ settings.youtube }}">YouTube</a>{% endif %}</nav>{% endif %}
+  </div>
+  {% if localization.available_languages.size > 1 %}
+    {% form 'localization' %}<label for="lang">{{ 'footer.language' | t }}</label> <select id="lang" name="locale_code" data-submit>{% for l in localization.available_languages %}<option value="{{ l.iso_code }}"{% if l.iso_code == localization.language.iso_code %} selected{% endif %}>{{ l.endonym_name }}</option>{% endfor %}</select> <button class="link">{{ 'general.apply' | t }}</button>{% endform %}
+  {% endif %}
+  <div class="foot-end"><small>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ powered_by_link }}</small><span class="pay">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</span></div>
+</footer>
+{% schema %}
+{"name":"Footer","settings":[{"type":"richtext","id":"text","label":"Text","default":"<p>Cricket gear, sports equipment and activewear.</p>"},{"type":"link_list","id":"menu","label":"Menu","default":"footer"}],"enabled_on":{"groups":["footer"]}}
+{% endschema %}

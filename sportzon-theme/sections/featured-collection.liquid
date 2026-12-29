@@ -1,0 +1,17 @@
+{%- assign col = section.settings.collection -%}
+<section class="band">
+  <div class="row"><h2>{{ section.settings.heading | default: col.title | escape }}</h2><a class="more" href="{{ col.url | default: routes.all_products_collection_url }}">{{ 'general.view_all' | t }}</a></div>
+  <div class="grid">
+  {%- if col.products.size > 0 -%}
+    {%- for product in col.products limit: section.settings.limit -%}{%- render 'card', product: product -%}{%- endfor -%}
+  {%- else -%}
+    {%- assign arts = 'cricket,sports,wear,cricket' | split: ',' -%}
+    {%- for a in arts -%}
+      <article class="card"><div class="card-img">{%- render 'art', name: a -%}</div><h3>{{ 'product.example' | t }}</h3><span class="price"><b>{{ 99900 | money }}</b></span></article>
+    {%- endfor -%}
+  {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Featured products","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"text","id":"heading","label":"Heading","default":"New arrivals"},{"type":"range","id":"limit","label":"Number of products","min":4,"max":16,"step":2,"default":8}],"presets":[{"name":"Featured products"}]}
+{% endschema %}

@@ -1,0 +1,29 @@
+{%- comment -%} Illustrations shown until real photos are added. name: cricket | sports | wear {%- endcomment -%}
+<svg class="art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+{%- case name -%}
+{%- when 'sports' -%}
+  <ellipse cx="200" cy="345" rx="150" ry="14" fill="var(--ink)" opacity=".15"/>
+  <circle cx="170" cy="215" r="125" fill="var(--bg)"/>
+  <path d="M170 90a125 125 0 1 1-104 194c90 30 190-40 104-194z" fill="var(--ink)" opacity=".12"/>
+  <path d="m170 165 48 35-18 56h-60l-18-56zM170 90l30 14-30 24-30-24zM292 196l-3 40-28-18 10-32zM48 196l3 40 28-18-10-32zM238 319l-36 16 5-32 32-8zM102 319l36 16-5-32-32-8z" fill="var(--ink)"/>
+  <path d="M170 128v37M218 200l43-14M200 256l24 39M140 256l-24 39M122 200l-43-14" stroke="var(--ink)" stroke-width="5"/>
+  <circle cx="315" cy="295" r="50" fill="var(--accent)"/><path d="M278 262c28 14 34 52 14 78M352 262c-22 16-28 48-10 70" fill="none" stroke="var(--bg)" stroke-width="6"/>
+{%- when 'wear' -%}
+  <path d="M140 70 60 112 28 190l54 26 20-34v160h196V182l20 34 54-26-32-78-80-42c-14 34-106 34-120 0z" fill="var(--main)"/>
+  <path d="M298 182v160h-60c40-60 44-150 30-262l72 32 32 78-54 26z" fill="var(--ink)" opacity=".25"/>
+  <path d="M140 70c14 34 106 34 120 0l14 7c-20 48-128 48-148 0z" fill="var(--accent)"/>
+  <path d="M102 235 298 175v42L102 277z" fill="var(--accent)"/>
+  <path d="M28 190l54 26 6-10-56-27zM372 190l-54 26-6-10 56-27z" fill="var(--accent)"/>
+{%- else -%}
+  <ellipse cx="210" cy="355" rx="150" ry="13" fill="var(--ink)" opacity=".15"/>
+  <g transform="rotate(32 200 200)">
+    <rect x="186" y="10" width="28" height="120" rx="12" fill="var(--main)"/>
+    <path d="M186 34h28M186 54h28M186 74h28M186 94h28" stroke="var(--on-main)" stroke-width="4" opacity=".6"/>
+    <path d="M186 112 158 150v205q42 26 84 0V150l-28-38z" fill="#e2b877"/>
+    <path d="M214 112l28 38v205q-14 9-30 12V150z" fill="#b98250"/>
+    <path d="M158 205h84v34h-84z" fill="var(--accent)"/>
+  </g>
+  <circle cx="300" cy="295" r="55" fill="#b02c25"/><path d="M300 350a55 55 0 0 0 38-95c10 50-20 85-78 78a55 55 0 0 0 40 17z" fill="#741a15"/>
+  <path d="M262 256c34 8 62 40 72 82M272 248c34 10 60 40 70 78" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 4"/>
+{%- endcase -%}
+</svg>

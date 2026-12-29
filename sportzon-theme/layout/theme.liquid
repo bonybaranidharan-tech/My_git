@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}{% if current_page > 1 %} – {{ current_page }}{% endif %}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
+    {% render 'head' %}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+    {% if settings.whatsapp != blank %}
+      <a class="wa" href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener">{% render 'icon', name: 'chat' %}<span>WhatsApp</span></a>
+    {% endif %}
+  </body>
+</html>

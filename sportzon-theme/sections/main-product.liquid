@@ -1,0 +1,49 @@
+{%- assign v = product.selected_or_first_available_variant -%}
+<section class="band product">
+  <div class="media">
+    {%- for m in product.media -%}
+      {%- assign first = forloop.first -%}
+      <div class="media-item" data-media="{{ m.id }}">
+      {%- case m.media_type -%}
+        {%- when 'image' -%}{%- if first -%}{{ m | image_url: width: 1600 | image_tag: widths: '500, 800, 1200, 1600', sizes: '(min-width: 760px) 55vw, 100vw', loading: 'eager' }}{%- else -%}{{ m | image_url: width: 1600 | image_tag: widths: '500, 800, 1200, 1600', sizes: '(min-width: 760px) 28vw, 85vw', loading: 'lazy' }}{%- endif -%}
+        {%- when 'video' -%}{{ m | video_tag: controls: true }}
+        {%- when 'external_video' -%}{{ m | external_video_url | external_video_tag }}
+        {%- when 'model' -%}{{ m | model_viewer_tag }}
+      {%- endcase -%}
+      </div>
+    {%- else -%}<div class="media-item">{% render 'art', name: 'cricket' %}</div>{%- endfor -%}
+  </div>
+  <div class="info">
+    {% if product.vendor != blank and product.vendor != shop.name %}<p class="vendor">{{ product.vendor }}</p>{% endif %}
+    <h1>{{ product.title }}</h1>
+    <div data-price aria-live="polite">{% render 'price', item: v %}</div>
+    <p class="note">{% if cart.taxes_included %}{{ 'product.tax_included' | t }} {% endif %}{{ 'cart.shipping_note' | t }}</p>
+    {% form 'product', product, class: 'buy', data-product-form: '' %}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      {{ form.errors | default_errors }}
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset data-option><legend>{{ option.name }}</legend>
+          {%- for value in option.values -%}
+            <input type="radio" id="o{{ option.position }}-{{ forloop.index }}" name="option-{{ option.position }}" value="{{ value | escape }}"{% if value == option.selected_value %} checked{% endif %}><label for="o{{ option.position }}-{{ forloop.index }}">{{ value }}</label>
+          {%- endfor -%}
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      <div class="inline"><label class="vh" for="qty">{{ 'cart.quantity' | t }}</label><input id="qty" class="qty" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+      <button class="btn" type="submit" name="add" data-add{% unless v.available %} disabled{% endunless %}>{% if v.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button></div>
+      {% if section.settings.dynamic %}{{ form | payment_button }}{% endif %}
+    {% endform %}
+    <div class="rte desc">{{ product.description }}</div>
+    {%- for block in section.blocks -%}
+      <details class="acc" {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary><div class="rte">{{ block.settings.text }}</div></details>
+    {%- endfor -%}
+  </div>
+</section>
+<script type="application/json" data-variants>[{% for x in product.variants %}{"id":{{ x.id }},"options":{{ x.options | json }},"available":{{ x.available }},"media":{{ x.featured_media.id | json }},"price":{% capture p %}{% render 'price', item: x %}{% endcapture %}{{ p | strip | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script type="application/json" data-strings>{"add":{{ 'product.add' | t | json }},"sold_out":{{ 'product.sold_out' | t | json }},"unavailable":{{ 'product.unavailable' | t | json }}}</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{"name":"Product","settings":[{"type":"checkbox","id":"dynamic","label":"Show Buy it now button","default":true}],
+"blocks":[{"type":"tab","name":"Info panel","settings":[{"type":"text","id":"title","label":"Title","default":"Delivery and returns"},{"type":"richtext","id":"text","label":"Text","default":"<p>Add your delivery times and return rules here.</p>"}]}]}
+{% endschema %}

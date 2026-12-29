@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "tab": {
+          "type": "tab",
+          "settings": {
+            "title": "Delivery and returns",
+            "text": "<p>Add your delivery times and return rules here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tab"
+      ]
+    },
+    "related": {
+      "type": "related-products"
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

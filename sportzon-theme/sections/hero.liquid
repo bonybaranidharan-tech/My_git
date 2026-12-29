@@ -1,0 +1,48 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <div class="rte">{{ section.settings.text }}</div>
+    <p class="btns">
+      {% if section.settings.btn1 != blank %}<a class="btn" href="{{ section.settings.link1 | default: routes.all_products_collection_url }}">{{ section.settings.btn1 | escape }}</a>{% endif %}
+      {% if section.settings.btn2 != blank %}<a class="btn ghost" href="{{ section.settings.link2 | default: routes.collections_url }}">{{ section.settings.btn2 | escape }}</a>{% endif %}
+    </p>
+  </div>
+  <div class="hero-pic">
+  {%- if section.settings.image -%}
+    {{ section.settings.image | image_url: width: 2000 | image_tag: widths: '600, 900, 1400, 2000', sizes: '(min-width: 760px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
+  {%- else -%}
+    <svg viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#f3d6a2"/><stop offset="1" stop-color="#d59d58"/></linearGradient>
+        <radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0483c"/><stop offset="1" stop-color="#8d1b16"/></radialGradient>
+      </defs>
+      <path d="M0 0h700v600H0z" fill="var(--on-main)" opacity=".05"/>
+      <circle cx="430" cy="270" r="250" fill="var(--on-main)" opacity=".07"/>
+      <path d="M0 470q350-90 700 0v130H0z" fill="#000" opacity=".22"/>
+      <path d="M250 520 700 500v26z" fill="#000" opacity=".25"/>
+      <g transform="rotate(38 380 300)">
+        <rect x="352" y="-150" width="56" height="230" rx="22" fill="var(--accent)"/>
+        <path d="M352-90h56M352-60h56M352-30h56M352 0h56M352 30h56" stroke="var(--on-accent)" stroke-width="7" opacity=".45"/>
+        <path d="M352 45 292 120v420q0 34 88 38 88-4 88-38V120L408 45l-14 70h-28z" fill="url(#wood)"/>
+        <path d="M408 45l60 75v420q0 26-50 34V130l-24-15z" fill="#a86c35" opacity=".75"/>
+        <path d="M318 150v390M342 150v410M368 160v408M394 160v406" stroke="#a86c35" stroke-width="2" opacity=".5"/>
+        <path d="M292 210h176v96H292z" fill="var(--main)"/>
+        <path d="M292 226h176M292 290h176" stroke="var(--accent)" stroke-width="7"/>
+        <text x="380" y="272" text-anchor="middle" font-size="31" fill="var(--on-main)" style="font-family:var(--head);font-weight:var(--head-w)">SPORTZON</text>
+      </g>
+      <ellipse cx="545" cy="535" rx="100" ry="13" fill="#000" opacity=".35"/>
+      <circle cx="540" cy="435" r="98" fill="url(#ball)"/>
+      <g fill="none" stroke="#fff3dc" stroke-linecap="round"><path d="M462 376c66 0 136 62 142 132" stroke-width="4"/><path d="M476 361c70 4 140 70 146 128" stroke-width="4"/><path d="M455 390c58 4 122 60 130 127M488 349c70 8 138 68 146 114" stroke-width="5" stroke-dasharray="9 8"/></g>
+    </svg>
+  {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Main banner","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"Everything for match day"},
+{"type":"richtext","id":"text","label":"Text","default":"<p>Bats, balls and protective gear, kit for every other sport, and activewear to train in.</p>"},
+{"type":"image_picker","id":"image","label":"Photo","info":"Replaces the illustration. 1600 x 1300 px or larger works best."},
+{"type":"text","id":"btn1","label":"Button 1","default":"Shop now"},{"type":"url","id":"link1","label":"Button 1 link"},
+{"type":"text","id":"btn2","label":"Button 2","default":"See all categories"},{"type":"url","id":"link2","label":"Button 2 link"}],
+"presets":[{"name":"Main banner"}]}
+{% endschema %}
